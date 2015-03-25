@@ -1,5 +1,5 @@
 ### /topojson/:table/:fields?/:where?  
-Returns polygons and associated information for the given database table, and optionally fields, and optionally fields where the given query is true.
+Returns polygons and associated information for the given database table, or optionally only specified fields, or optionally fields where the given query is true.
 
 Format: TopoJSON
 
@@ -9,13 +9,13 @@ Example returns: *all polygons in the neighborhood table with all their properti
 **PUT PICTURE HERE**
 
 Example: `/topojson/neighborhoods/gid,name`  
-Example returns: *all polygons in the neighborhood table, but only the gid and name properties of each*
+Example returns: *all polygons in the neighborhood table, but with only the gid and name properties of each*
 
 Example: `/topojson/neighborhoods/gid,name/id=258`  
 Example returns: *only the polygon of Pleasant Grove (id=258) and the gid and name properties of Pleasant Grove*
 
 Example: `/topojson/neighborhoods/*/id=258`  
-Example returns: *only the polygon of Pleasant Grove (id=258), but with all it's properties*
+Example returns: *only the polygon of Pleasant Grove (id=258), but with all its properties*
 
 ### /names/:fields?/:id?
 Returns a list of names and ids in the neighborhoods table.
@@ -43,7 +43,7 @@ Format: GeoJSON
 Example: `/download`
 
 ### /process/:neighborhood
-Returns all polygons and their associated neighborhood id, that are crowd-submitted boundaries for the given neighborhood.
+Returns all polygons that are crowd-submitted boundaries for the given neighborhood id.
 
 Format: TopoJSON
 
