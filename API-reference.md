@@ -20,6 +20,13 @@ Example: `/topojson/neighborhoods/*/id=258`
 Example returns: *only the polygon of Pleasant Grove (id=258), but with all it's properties*
 
 **/names/:fields?/:id?**  
+Returns a list of names and ids in the neighborhoods table.
+
+Format: JSON
+
+Example: `/names`  
+Example returns:  
+`[{"id":240,"name":"Oak Lawn"},{"id":248,"name":"Parkdale"},...,{"id":344,"name":"White Rock"}]`
 
 **/services/:neighborhood**  
 Returns all organizational information about the neighborhood specified.
@@ -42,8 +49,8 @@ Returns all polygons and their associated neighborhood id, that are crowd-submit
 
 Format: TopoJSON
 
-Example: `/process/258`
-Example returns:
+Example: `/process/258`  
+Example returns:  
 
 **PUT PICTURE HERE**
 
@@ -52,6 +59,8 @@ Returns information about organizations that are associated with neighborhood po
 
 Format: JSON
 
-Example: `latlon/32.810230/-96.799658`
+Example: `latlon/32.810230/-96.799658`  
 Example returns:  
-`[{"id":"65","name":"Cityplace Company\n", "url":"www.cityplace.org", "contact":null,"email":null,"phone":null, "category":null},{"id":"110","name":"Turtle Creek Association\n", "url":"www.turtlecreekassociation.org", "contact":null, "email":"info@turtlecreekassociation.org", "phone":"214.526.2800\n", "category":null}, {"id":"119", "name":"Uptown Dallas, Inc.\n", "url":"www.uptowndallas.net", "contact":"Mary Alice Garrison (Office Manager)", "email":"maryalice@uptowndallas.net", "phone":"469.341.1199", "category":null}]`
+`[{"id":"65","name":"Cityplace Company\n", "url":"www.cityplace.org", "contact":null,"email":null,"phone":null, "category":null},  
+{"id":"110","name":"Turtle Creek Association\n", "url":"www.turtlecreekassociation.org", "contact":null, "email":"info@turtlecreekassociation.org", "phone":"214.526.2800\n", "category":null},  
+{"id":"119", "name":"Uptown Dallas, Inc.\n", "url":"www.uptowndallas.net", "contact":"Mary Alice Garrison (Office Manager)", "email":"maryalice@uptowndallas.net", "phone":"469.341.1199", "category":null}]`
