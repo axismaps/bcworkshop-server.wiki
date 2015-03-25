@@ -1,4 +1,4 @@
-**/topojson/:table/:fields?/:where?**  
+### /topojson/:table/:fields?/:where?  
 Returns polygons and associated information for the given database table, and optionally fields, and optionally fields where the given query is true.
 
 Format: TopoJSON
@@ -17,7 +17,7 @@ Example returns: *only the polygon of Pleasant Grove (id=258) and the gid and na
 Example: `/topojson/neighborhoods/*/id=258`  
 Example returns: *only the polygon of Pleasant Grove (id=258), but with all it's properties*
 
-**/names/:fields?/:id?**  
+### /names/:fields?/:id?
 Returns a list of names and ids in the neighborhoods table.
 
 Format: JSON
@@ -26,7 +26,7 @@ Example: `/names`
 Example returns:  
 `[{"id":240,"name":"Oak Lawn"},{"id":248,"name":"Parkdale"},...,{"id":344,"name":"White Rock"}]`
 
-**/services/:neighborhood**  
+### /services/:neighborhood
 Returns all organizational information about the neighborhood specified.
 
 Format: JSON
@@ -35,14 +35,14 @@ Example: `/services/258`
 Example returns:  
 `[{"id":"61","name":"Pleasant Grove Mission Possible","url":"www.pleasantgrovemissionpossible.org -- outdated","contact":null,"email":null,"phone":"214.392.3901","category":null}]`
 
-**/download**  
+### /download
 Returns the contents of the neighborhoods table as a geojson file for download. It automatically triggers the browser download.
 
 Format: GeoJSON
 
 Example: `/download`
 
-**/process/:neighborhood**  
+### /process/:neighborhood
 Returns all polygons and their associated neighborhood id, that are crowd-submitted boundaries for the given neighborhood.
 
 Format: TopoJSON
@@ -52,7 +52,7 @@ Example returns:
 
 **PUT PICTURE HERE**
 
-**/latlon/:lat/:lon**  
+### /latlon/:lat/:lon
 Returns information about organizations that are associated with neighborhood polygons that overlap the given lat (latitude) / lon (longitude) point.
 
 Format: JSON
