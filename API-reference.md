@@ -1,5 +1,3 @@
-Detailed function reference for all _retrieve_ functions with examples
-
 **/topojson/:table/:fields?/:where?**  
 Returns polygons and associated information for the given database table, and optionally fields, and optionally fields where the given query is true.
 
