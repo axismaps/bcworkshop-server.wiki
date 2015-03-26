@@ -6,7 +6,7 @@ Format: TopoJSON
 Example: `/topojson/neighborhoods`  
 Example returns: *all polygons in the neighborhood table with all their properties*
 
-**PUT PICTURE HERE**
+![Results from topojson](images/topojson-result.png)
 
 Example: `/topojson/neighborhoods/gid,name`  
 Example returns: *all polygons in the neighborhood table, but with only the gid and name properties of each*
