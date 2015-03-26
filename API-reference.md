@@ -1,4 +1,4 @@
-General API path notes:
+### General API path notes:
 - Everything should start with either `localhost:3000` for development or `bcworkshop.org` for general usage.  
 - Slashes should be used literally.  
 - Colons (`:`) are used to denote a field that is user specified. For example, don't put in the URL bar `/topojson/:table`, put `/topojson/neighborhoods` (neighborhoods is a table in the database).  
