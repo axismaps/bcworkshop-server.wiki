@@ -50,7 +50,7 @@ Format: TopoJSON
 Example: `/process/258`  
 Example returns:  
 
-**PUT PICTURE HERE**
+![Process neighborhood result](images/process-neighborhood.png)
 
 ### /latlon/:lat/:lon
 Returns information about organizations that are associated with neighborhood polygons that overlap the given lat (latitude) / lon (longitude) point.
