@@ -1,3 +1,6 @@
+### What's an API?
+... ...
+
 ### General API path notes:
 - Everything should start with either `localhost:3000` for development or `bcworkshop.org` for general usage.  
 - Slashes should be used literally.  
