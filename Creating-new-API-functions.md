@@ -3,7 +3,7 @@ There are 3 steps to creating a functional API endpoint on the server:
 2. Write function with SQL query  
 3. Set the output  
 
-**NOTE:** This process requires knowledge of Javascript. Particulary, [nodeJS](https://nodejs.org/) and [jQuery](https://jquery.com/).
+**NOTE:** This process requires knowledge of Javascript. Particulary [nodeJS](https://nodejs.org/). [jQuery](https://jquery.com/) knowledge is helpful though not required.
 
 ### 1. ExpressJS  
 [ExpressJS](http://expressjs.com/) is a web framework for NodeJS. It creates the scaffolding that is required to setup working API endpoints.  
