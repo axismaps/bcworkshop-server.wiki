@@ -13,8 +13,8 @@ In the `server.js` file, towards the end, you'll find a series of `app.get` func
 `get` vs `post` - if you are adding to the database, use `post`. Otherwise use `get`.  
 `[url]` - the next section is the url that doubles as the endpoint. It needs to be preceded by a `/` and needs to have at least one level (e.g. `/download` only has one level - download). The first level can be any word that you wish but you should make it descriptive of what that API endpoint does.  
 Colons in the url are used to denote a field that is user-specified. So, for example, in the `services/:neighborhood` endpoint, the neighborhood parameter needs to be specified by the user for the endpoint to work. It would be specified like this: `bcworkshop.org/services/128`.
-Question marks are used to denote fields that are optional for the user to use. If the request does not have that level in the url, then *all* is assumed.
-last parameter - the last parameter is the location of the actual function that forms the SQL query and handles the request to the server as well as handling the server reply. The first part is the name of the file (e.g. either `collect.js` or `retrieve.js`) and the second part is the name of the actual function.
+Question marks are used to denote fields that are optional for the user to use. If the request does not have that level in the url, then *all* is assumed.  
+`last parameter` - the last parameter is the location of the actual function that forms the SQL query and handles the request to the server as well as handling the server reply. The first part is the name of the file (e.g. either `collect.js` or `retrieve.js`) and the second part is the name of the actual function.
 
 2. Write function with query
 3. Set output
