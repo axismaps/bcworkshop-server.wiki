@@ -16,5 +16,26 @@ Colons (`:`) in the url are used to denote a field that is user-specified. So, f
 Question marks (`?`) are used to denote fields that are optional for the user to use. If the request does not have that level in the url, then *all* is assumed.  
 `last parameter` - the last parameter is the location of the actual function that forms the SQL query and handles the request to the server as well as handling the server reply. The first part is the name of the file (e.g. either `collect.js` or `retrieve.js`) and the second part is the name of the actual function.
 
-2. Write function with query
+### 2. Write function with query  
+Depending on whether you used `retrieve` or `collect` in the last parameter, open up the `retrieve.js` or `collect.js` file.  
+
+    exports.services = function( req, res ) {
+	var client = new pg.Client( db.conn );
+	client.connect();
+	
+	var services = [];
+	
+	var query = client.query( "SELECT organizations.* FROM neighborhoods INNER JOIN organization_lookup ON neighborhoods.id = neighborhood INNER JOIN organizations ON organizations.id = organization WHERE neighborhoods.id = '" + req.params.neighborhood + "'" );
+	
+	query.on( 'row', function( result ) {
+		services.push( result );
+	});
+	
+	query.on( 'end', function() {
+		res.send( services );
+		client.end();
+	})
+    }
+
+
 3. Set output
