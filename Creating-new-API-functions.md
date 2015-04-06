@@ -71,8 +71,8 @@ The next example illustrates the process of asking for geographic data and getti
 ### 3. Set output  
 All the above examples return the data as a string to the user. If it is called through the browser url bar, it is simply output to the screen. If it is called with an AJAX call in Javascript than it can be manipulated that way. If you want to download it, then instead of `res.send( result )` (as in the last example) use the following code:
   
-					var file = { "file" : result };
-					res.set({ "Content-Disposition" : "attachment; filename=neighborhoods.geojson" });
-					res.set({ "Content-type" : "application/vnd.geo+json" });
-					res.send( file.file );
-					client.end();
+	var file = { "file" : result };
+	res.set({ "Content-Disposition" : "attachment; filename=neighborhoods.geojson" });
+	res.set({ "Content-type" : "application/vnd.geo+json" });
+	res.send( file.file );
+	client.end();
