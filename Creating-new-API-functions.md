@@ -5,7 +5,7 @@ There are 3 steps to creating a functional API endpoint on the server:
 
 **NOTE:** This process requires knowledge of Javascript. Particulary, [nodeJS](https://nodejs.org/) and [jQuery](https://jquery.com/).
 
-1. ExpressJS
+### 1. ExpressJS  
 [ExpressJS](http://expressjs.com/) is a web framework for NodeJS. It creates the scaffolding that is required to setup working API endpoints.  
 In the `server.js` file, towards the end, you'll find a series of `app.get` function calls. The first step is adding another function call that is descriptive of what you want the endpoint to accomplish.
 
