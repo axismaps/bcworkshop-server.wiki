@@ -28,7 +28,8 @@ This is an example of a function with a SQL query:
 	
 	var services = [];  //create a new object for the result
 	
-	var query = client.query( "SELECT organizations.* FROM neighborhoods INNER JOIN organization_lookup ON neighborhoods.id = neighborhood INNER JOIN organizations ON organizations.id = organization WHERE neighborhoods.id = '" + req.params.neighborhood + "'" ); //SQL query
+        //SQL query
+	var query = client.query( "SELECT organizations.* FROM neighborhoods INNER JOIN organization_lookup ON neighborhoods.id = neighborhood INNER JOIN organizations ON organizations.id = organization WHERE neighborhoods.id = '" + req.params.neighborhood + "'" );
 	
 	query.on( 'row', function( result ) { //start to loop through each line of the result (basically through each row of the database table
 		services.push( result ); //add the results to the result object created above
