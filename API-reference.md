@@ -1,5 +1,5 @@
 ### What's an API?
-... ...
+API stands for *Application Programming Interface*. APIs are a general way to interact with different elements in the computing pipeline, but for this particular case, the API is a way for the user to get data from the server in a structured way. The user inputs a url (or using Javascript, makes an Ajax function call to a url) and the result is all the data on the server that matches the url. 
 
 ### General API path notes:
 - Everything should start with either `localhost:3000` for development or `bcworkshop.org` for general usage.  
