@@ -5,7 +5,7 @@
 - Everything should start with either `localhost:3000` for development or `bcworkshop.org` for general usage.  
 - Slashes should be used literally.  
 - Colons (`:`) are used to denote a field that is user specified. For example, don't put in the URL bar `/topojson/:table`, put `/topojson/neighborhoods` (neighborhoods is a table in the database).  
-- Question marks (`?`) are used after a field to make it optional. So just putting `/topojson` won't work because the `:table` field is not-optional. Putting `/topojson/neighborhoods` will work as the `:fields?` and `:where?` sections are optional.  
+- Question marks (`?`) are used after a field to make it optional. So just putting `/topojson` won't work because the `:table` field is not-optional. Putting `/topojson/neighborhoods` will work as the `:fields?` and `:where?` sections are both optional.  
 - If there are two optional fields in a row (for example, the topojson endpoint), and only the second clause is needed, use the asterix (`*`) in the first clause to denote 'get all'. See final example of `topojson` for a use case.
 
 ### /topojson/:table/:fields?/:where?  
