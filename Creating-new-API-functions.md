@@ -41,7 +41,7 @@ This is an example of a function with a SQL query:
 	})
     }
 
-The next example illustrates the process of asking for geographic data and getting the result in a usable form:
+The next example illustrates the process of asking for geographic data and getting the result in a usable form:  
 *Note:* `dbgeo` is an [external library](https://github.com/jczaplew/dbgeo) that parses geojson and can return it in several formats.  
 
     exports.process = function( req, res ) {
