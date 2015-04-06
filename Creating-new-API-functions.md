@@ -68,4 +68,4 @@ The next example illustrates the process of asking for geographic data and getti
     }
 
 
-3. Set output
+### 3. Set output  
