@@ -19,22 +19,51 @@ Question marks (`?`) are used to denote fields that are optional for the user to
 ### 2. Write function with query  
 Depending on whether you used `retrieve` or `collect` in the last parameter, open up the `retrieve.js` or `collect.js` file.  
 
+This is an example of a function with a SQL query:  
+*Note:* all user specified variables are stored in `req.params` under the respective name. So in this case, the endpoint is called with `/services/:neighborhood` and whatever is provided in the neighborhood slot is stored under `req.params.neighborhood`.
+
     exports.services = function( req, res ) {
+	var client = new pg.Client( db.conn ); //create a new variable with the connection details
+	client.connect(); //open the connection to the server
+	
+	var services = [];  //create a new object for the result
+	
+	var query = client.query( "SELECT organizations.* FROM neighborhoods INNER JOIN organization_lookup ON neighborhoods.id = neighborhood INNER JOIN organizations ON organizations.id = organization WHERE neighborhoods.id = '" + req.params.neighborhood + "'" ); //SQL query
+	
+	query.on( 'row', function( result ) { //start to loop through each line of the result (basically through each row of the database table
+		services.push( result ); //add the results to the result object created above
+	});
+	
+	query.on( 'end', function() { //once the query is finished...
+		res.send( services ); //send the result to the user
+		client.end(); //close the database connection
+	})
+    }
+
+The next example illustrates the process of asking for geographic data and getting the result in a usable form:
+*Note:* `dbgeo` is an [external library](https://github.com/jczaplew/dbgeo) that parses geojson and can return it in several formats.  
+
+    exports.process = function( req, res ) {
 	var client = new pg.Client( db.conn );
 	client.connect();
 	
-	var services = [];
+	var queryString = "SELECT process, ST_AsGeoJSON( geom ) AS geom FROM neighborhoods_collection WHERE process = '" + req.params.neighborhood + "'"; //ST_AsGeoJSON( geom ) is a PostGIS specific SQL query for getting geographic data in a GeoJSON format
 	
-	var query = client.query( "SELECT organizations.* FROM neighborhoods INNER JOIN organization_lookup ON neighborhoods.id = neighborhood INNER JOIN organizations ON organizations.id = organization WHERE neighborhoods.id = '" + req.params.neighborhood + "'" );
-	
-	query.on( 'row', function( result ) {
-		services.push( result );
+	client.query( queryString, function( error, result ) {
+		dbgeo.parse({ 
+		    "data": result.rows,
+			"geometryColumn": "geom",
+			"outputFormat": "topojson", //outputs as topojson (good for Leaflet), you can specify either geojson or topojson
+			"callback": function( error, result ) { //functions to run if either successful or there is an error
+				if( error ) {
+		    		    console.log( " --- error --- ", error);
+				} else {
+					res.send( result );
+					client.end();
+				}
+		    }
+		});
 	});
-	
-	query.on( 'end', function() {
-		res.send( services );
-		client.end();
-	})
     }
 
 
